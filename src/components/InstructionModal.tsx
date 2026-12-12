@@ -23,7 +23,7 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
           <div className="flex items-center gap-3">
             <BookOpen className="w-6 h-6 text-amber-400" />
             <h2 className="text-xl font-bold font-mono tracking-wider text-amber-400">
-              1986 FC 哆啦A夢 說明書 (取扱説明書)
+              米拉的時空救援 說明書
             </h2>
           </div>
           <button
@@ -43,9 +43,9 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
               【遊戲故事背景】
             </h3>
             <p className="leading-relaxed text-stone-300">
-              大雄、靜香、小夫與胖虎在玩時空旅行時不慎被未知磁場所分散，落入三個截然不同的時空次元！
-              哆啦A夢必須隻身穿越<b>開拓篇（宇宙拓荒區）</b>、<b>魔境篇（古代神殿遺跡）</b>與<b>海底篇（亞特蘭提斯深海）</b>，
-              運用秘密道具粉碎波賽頓魔神戰艦的野心，帶領全體好友安全返回現代！
+              小樹、莉莉、阿布與圓圓試乘米拉修好的時空列車時，被一陣怪異磁暴捲走，散落到三個截然不同的時空！
+              兔子技師米拉背起工具包，獨自穿越<b>草原篇（外星草原）</b>、<b>遺跡篇（天空神殿）</b>與<b>深海篇（海底城）</b>，
+              用自製的風壓炮與噴射背包擊敗深海機械巨艦，帶所有朋友平安回家！
             </p>
           </div>
 
@@ -57,41 +57,41 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="bg-stone-950 p-3 rounded border border-lime-800">
-                <div className="text-lime-400 font-bold mb-1">第一關：開拓篇</div>
+                <div className="text-lime-400 font-bold mb-1">第一關：草原篇</div>
                 <p className="text-xs text-stone-300 mb-2">
-                  2D 俯視自由 8 向射擊。擊破障礙岩石尋找竹蜻蜓與美味銅鑼燒，突破外星魔物並尋找通往下一關的<b>粉紅任意門</b>！
+                  2D 俯視自由 8 向射擊。擊破障礙岩石尋找噴射背包與胡蘿蔔鬆餅，突破外星魔物並找到通往下一關的<b>傳送拱門</b>！
                 </p>
                 <button
                   onClick={() => { onSelectStage(1); onClose(); }}
                   className="w-full py-1 text-xs bg-lime-800 hover:bg-lime-700 text-white rounded font-mono"
                 >
-                  開始開拓篇
+                  開始草原篇
                 </button>
               </div>
 
               <div className="bg-stone-950 p-3 rounded border border-amber-800">
-                <div className="text-amber-400 font-bold mb-1">第二關：魔境篇</div>
+                <div className="text-amber-400 font-bold mb-1">第二關：遺跡篇</div>
                 <p className="text-xs text-stone-300 mb-2">
-                  2D 橫向捲軸跳躍平台。活用跳躍物理避開無底深淵、盤旋蝙蝠與石像魔，抵達<b>巨神像神殿之門</b>！
+                  2D 橫向捲軸跳躍平台。活用跳躍物理避開無底深淵、盤旋蝙蝠與石像魔，抵達<b>天空神殿之門</b>！
                 </p>
                 <button
                   onClick={() => { onSelectStage(2); onClose(); }}
                   className="w-full py-1 text-xs bg-amber-800 hover:bg-amber-700 text-white rounded font-mono"
                 >
-                  開始魔境篇
+                  開始遺跡篇
                 </button>
               </div>
 
               <div className="bg-stone-950 p-3 rounded border border-cyan-800">
-                <div className="text-cyan-400 font-bold mb-1">第三關：海底篇</div>
+                <div className="text-cyan-400 font-bold mb-1">第三關：深海篇</div>
                 <p className="text-xs text-stone-300 mb-2">
-                  水下浮力迷宮與拯救大作戰。隨時注意<b>氧氣條（O₂）</b>，陸續救回大雄、靜香、小夫、胖虎，並合力消滅<b>波賽頓旗艦核心 Boss</b>！
+                  水下浮力迷宮與拯救大作戰。隨時注意<b>氧氣條（O₂）</b>，陸續救回小樹、莉莉、阿布、圓圓，並合力擊破<b>深海機械巨艦核心 Boss</b>！
                 </p>
                 <button
                   onClick={() => { onSelectStage(3); onClose(); }}
                   className="w-full py-1 text-xs bg-cyan-800 hover:bg-cyan-700 text-white rounded font-mono"
                 >
-                  開始海底篇
+                  開始深海篇
                 </button>
               </div>
             </div>
@@ -109,7 +109,7 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
                   銅
                 </div>
                 <div>
-                  <div className="font-bold text-amber-400">銅鑼燒</div>
+                  <div className="font-bold text-amber-400">胡蘿蔔鬆餅</div>
                   <div className="text-[11px] text-stone-400">恢復 1 點體力</div>
                 </div>
               </div>
@@ -119,7 +119,7 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
                   竹
                 </div>
                 <div>
-                  <div className="font-bold text-yellow-400">竹蜻蜓</div>
+                  <div className="font-bold text-yellow-400">噴射背包</div>
                   <div className="text-[11px] text-stone-400">時效飛行跨越障礙</div>
                 </div>
               </div>
@@ -139,7 +139,7 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
                   門
                 </div>
                 <div>
-                  <div className="font-bold text-pink-400">任意門</div>
+                  <div className="font-bold text-pink-400">傳送拱門</div>
                   <div className="text-[11px] text-stone-400">瞬間傳送至下篇章</div>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export const InstructionModal: React.FC<InstructionModalProps> = ({
                   <td className="px-3 py-1.5">左側十字鍵 (D-Pad)</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-1.5 font-bold">B 鍵：空氣砲攻擊</td>
+                  <td className="px-3 py-1.5 font-bold">B 鍵：風壓炮攻擊</td>
                   <td className="px-3 py-1.5 font-mono text-amber-300">J 鍵 或 空白鍵 (Space)</td>
                   <td className="px-3 py-1.5">右側紅色 B 鍵</td>
                 </tr>

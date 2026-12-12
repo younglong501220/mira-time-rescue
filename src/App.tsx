@@ -215,8 +215,8 @@ export default function App() {
       <header className="w-full max-w-4xl flex items-center justify-between py-2 border-b border-stone-800 text-xs text-stone-400 font-mono mb-2">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span className="font-bold text-amber-300">1986 FC 紅白機《哆啦A夢》經典復刻</span>
-          <span className="hidden sm:inline text-stone-500">| 開拓篇・魔境篇・海底篇</span>
+          <span className="font-bold text-amber-300">兔子技師米拉：時空救援</span>
+          <span className="hidden sm:inline text-stone-500">| 草原篇・遺跡篇・深海篇</span>
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -289,7 +289,7 @@ export default function App() {
             方向鍵 / WASD 移動
           </span>
           <span className="bg-stone-900 px-2 py-0.5 rounded border border-stone-800 text-amber-300">
-            J / 空白鍵 [B] 空氣砲
+            J / 空白鍵 [B] 風壓炮
           </span>
           <span className="bg-stone-900 px-2 py-0.5 rounded border border-stone-800 text-amber-300">
             K / Z [A] 跳躍
@@ -303,7 +303,7 @@ export default function App() {
         </div>
 
         <div className="text-stone-500 text-right">
-          HUDSON SOFT 1986 / FUJIKO-PRO 致敬復刻
+          原創網頁遊戲 2026
         </div>
       </footer>
 

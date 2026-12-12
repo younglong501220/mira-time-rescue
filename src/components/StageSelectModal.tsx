@@ -20,27 +20,27 @@ export const StageSelectModal: React.FC<StageSelectModalProps> = ({
   const stages = [
     {
       id: 1 as StageId,
-      name: '第一關：開拓篇 (Pioneer World)',
+      name: '第一關：草原篇 (Prairie World)',
       subtitle: '8向俯視射擊冒險',
-      desc: '廣袤大地冒險，使用空氣砲擊破障礙岩石尋找竹蜻蜓，擊敗外星魔物並尋找粉紅任意門！',
+      desc: '廣袤草原冒險，用風壓炮擊破障礙岩石尋找噴射背包，擊敗外星魔物並找到傳送拱門！',
       icon: Compass,
       color: 'border-lime-600 bg-lime-950/40 text-lime-400',
       activeColor: 'ring-2 ring-lime-400',
     },
     {
       id: 2 as StageId,
-      name: '第二關：魔境篇 (Mystery Ruins)',
+      name: '第二關：遺跡篇 (Mystery Ruins)',
       subtitle: '2D 橫向平台跳躍捲軸',
-      desc: '古代巨神像神殿遺跡，重力與跳躍是過關關鍵！跨越斷崖懸崖、閃躲蝙蝠與石像魔。',
+      desc: '天空神殿遺跡，重力與跳躍是過關關鍵！跨越斷崖懸崖、閃躲蝙蝠與石像魔。',
       icon: Mountain,
       color: 'border-amber-600 bg-amber-950/40 text-amber-400',
       activeColor: 'ring-2 ring-amber-400',
     },
     {
       id: 3 as StageId,
-      name: '第三關：海底篇 (Submarine Castle)',
-      subtitle: '水下搜救迷宮 & 波賽頓 BOSS 戰',
-      desc: '深海浮力與氧氣（O2）考驗！救出被困的大雄、靜香、小夫與胖虎，並粉碎波賽頓旗艦核心！',
+      name: '第三關：深海篇 (Submarine Castle)',
+      subtitle: '水下搜救迷宮 & 深海巨艦 BOSS 戰',
+      desc: '深海浮力與氧氣（O2）考驗！救出被困的小樹、莉莉、阿布與圓圓，並擊破深海機械巨艦核心！',
       icon: Waves,
       color: 'border-cyan-600 bg-cyan-950/40 text-cyan-400',
       activeColor: 'ring-2 ring-cyan-400',
@@ -63,7 +63,7 @@ export const StageSelectModal: React.FC<StageSelectModalProps> = ({
         </div>
 
         <p className="text-xs text-stone-400 mb-4 font-mono">
-          選擇要立即遊玩的 1986 FC 經典章節：
+          選擇要立即遊玩的章節：
         </p>
 
         <div className="space-y-3">

@@ -34,17 +34,17 @@ export const ConsoleBezel: React.FC<ConsoleBezelProps> = ({
   onToggleFullscreen,
 }) => {
   const stageNames: Record<StageId, string> = {
-    1: '開拓篇 (PIONEER)',
-    2: '魔境篇 (RUINS)',
-    3: '海底篇 (OCEAN)',
+    1: '草原篇 (PRAIRIE)',
+    2: '遺跡篇 (RUINS)',
+    3: '深海篇 (OCEAN)',
   };
 
   return (
     <div className="flex flex-col items-center w-full max-w-4xl mx-auto">
-      {/* Console Housing (Classic Famicom Ivory & Dark Red Cabinet) */}
-      <div className="w-full bg-[#e8e4d9] text-stone-900 border-4 border-[#8b181b] rounded-2xl shadow-2xl p-3 sm:p-5 relative transition-all">
+      {/* Console housing */}
+      <div className="w-full bg-[#e6eef5] text-stone-900 border-4 border-[#1e3a5f] rounded-2xl shadow-2xl p-3 sm:p-5 relative transition-all">
         {/* Top Metallic Gold/Red Label */}
-        <div className="bg-[#8b181b] text-white px-4 py-2 rounded-lg flex items-center justify-between shadow-md border-b-2 border-[#5a0c0f] mb-3">
+        <div className="bg-[#1e3a5f] text-white px-4 py-2 rounded-lg flex items-center justify-between shadow-md border-b-2 border-[#12263f] mb-3">
           <div className="flex items-center gap-3">
             {/* Glowing Red Power LED */}
             <div className="flex items-center gap-1.5">
@@ -55,14 +55,14 @@ export const ConsoleBezel: React.FC<ConsoleBezelProps> = ({
               <span className="text-[10px] font-mono font-bold tracking-widest text-red-200">POWER</span>
             </div>
 
-            <div className="h-4 w-[1px] bg-red-700 mx-1 hidden sm:block" />
+            <div className="h-4 w-[1px] bg-sky-700 mx-1 hidden sm:block" />
 
             <div className="flex items-center gap-1.5">
               <span className="text-amber-400 font-black tracking-wider text-xs sm:text-sm font-mono drop-shadow">
-                HUDSON SOFT 1986
+                MIRA RESCUE
               </span>
               <span className="text-white text-xs sm:text-sm font-bold tracking-wide">
-                哆啦A夢 FC經典復刻
+                時空救援
               </span>
             </div>
           </div>
@@ -103,7 +103,7 @@ export const ConsoleBezel: React.FC<ConsoleBezelProps> = ({
             {/* Reset Button */}
             <button
               onClick={onReset}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#8b181b] hover:bg-[#a31f23] text-white rounded-md font-bold shadow transition-all active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1e3a5f] hover:bg-[#2a4f7f] text-white rounded-md font-bold shadow transition-all active:scale-95"
               title="重設遊戲回到第一關"
             >
               <RotateCcw className="w-3.5 h-3.5" />

@@ -119,12 +119,12 @@ export const TouchController: React.FC<TouchControllerProps> = ({
               </span>
             </div>
           </div>
-          <span className="text-[10px] text-stone-400 font-mono">1986 FAMICOM</span>
+          <span className="text-[10px] text-stone-400 font-mono">MIRA PAD</span>
         </div>
 
         {/* B & A ACTION BUTTONS */}
         <div className="flex items-center gap-4 pr-2">
-          {/* B Button (空氣砲 / 攻擊) */}
+          {/* B Button (風壓炮 / 攻擊) */}
           <div className="flex flex-col items-center">
             <button
               className="w-14 h-14 bg-red-700 hover:bg-red-600 active:bg-red-400 text-white rounded-full font-bold text-lg shadow-lg border-2 border-red-950 flex flex-col items-center justify-center active:scale-95 transition-transform"
@@ -134,7 +134,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({
               onMouseUp={(e) => handleTouch('shoot', false, e)}
             >
               <span>B</span>
-              <span className="text-[9px] font-normal leading-none opacity-90">空氣砲</span>
+              <span className="text-[9px] font-normal leading-none opacity-90">風壓炮</span>
             </button>
             <span className="text-[10px] text-red-400 font-mono font-bold mt-1">B (J/空)</span>
           </div>

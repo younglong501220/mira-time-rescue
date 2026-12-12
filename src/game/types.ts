@@ -13,7 +13,7 @@ export interface ControllerKeys {
   down: boolean;
   left: boolean;
   right: boolean;
-  shoot: boolean; // B button (空氣砲)
+  shoot: boolean; // B button (風壓炮)
   jump: boolean;  // A button (跳躍)
   select: boolean;
   start: boolean;
@@ -70,7 +70,7 @@ export interface Enemy {
   patternTimer?: number;
 }
 
-export type ItemType = 'dorayaki' | 'hopter' | 'oxygen' | 'friend' | '1up';
+export type ItemType = 'muffin' | 'jetpack' | 'oxygen' | 'friend' | '1up';
 
 export interface Item {
   id: number;

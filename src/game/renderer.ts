@@ -1,8 +1,8 @@
 import { Player, Bullet, Enemy, Item, Block, Platform, Particle, Goal, FriendRescueInfo } from './types';
 
 export class GameRenderer {
-  // Draw Doraemon with detailed 8-bit FC aesthetics
-  public static drawDoraemon(
+  // Draw Mira, the rabbit mechanic (original character)
+  public static drawHero(
     ctx: CanvasRenderingContext2D,
     player: Player,
     time: number
@@ -15,178 +15,113 @@ export class GameRenderer {
     ctx.save();
     ctx.translate(player.x, player.y);
 
-    const isHopter = player.hasHopter && player.hopterTimer > 0;
-    // Hopter hover bob
-    if (isHopter) {
+    const isJet = player.hasHopter && player.hopterTimer > 0;
+    if (isJet) {
       ctx.translate(0, Math.sin(time * 0.01) * 3);
     }
-
-    // Direction flip
     if (player.facing === 'left') {
       ctx.scale(-1, 1);
     }
 
-    const walkOffset = (player.vx !== 0 || player.vy !== 0) 
-      ? Math.sin(player.walkFrame * 0.3) * 2 
-      : 0;
+    const walk = (player.vx !== 0 || player.vy !== 0) ? Math.sin(player.walkFrame * 0.3) * 2 : 0;
+    ctx.strokeStyle = '#1f1308';
+    ctx.lineWidth = 1;
 
-    // --- Take-copter on top of head if active ---
-    if (isHopter) {
-      ctx.fillStyle = '#facc15'; // Yellow
-      // Shaft
-      ctx.fillRect(-1.5, -23, 3, 7);
-      // Spinning blades
-      const bladeW = Math.abs(Math.sin(time * 0.03)) * 14 + 3;
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(-bladeW, -25, bladeW * 2, 3);
-      ctx.fillStyle = '#eab308';
+    // --- Jet pack (when active) ---
+    if (isJet) {
+      ctx.fillStyle = '#64748b';
       ctx.beginPath();
-      ctx.arc(0, -23.5, 2, 0, Math.PI * 2);
+      ctx.roundRect(-15, -2, 7, 13, [2]);
       ctx.fill();
+      ctx.stroke();
+      const flame = 5 + Math.abs(Math.sin(time * 0.04)) * 6;
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(-14, 11, 5, flame);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-13, 11, 3, flame * 0.6);
     }
 
-    // --- Feet (White) ---
-    ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 1;
-
-    // Left foot
+    // --- Boots ---
+    ctx.fillStyle = '#7c4a1e';
     ctx.beginPath();
-    ctx.roundRect(-10, 14 + walkOffset, 9, 6, [3]);
+    ctx.roundRect(-9, 14 + walk, 8, 6, [2]);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(1, 14 - walk, 8, 6, [2]);
     ctx.fill();
     ctx.stroke();
 
-    // Right foot
+    // --- Overalls body ---
+    ctx.fillStyle = '#ea8a2a';
     ctx.beginPath();
-    ctx.roundRect(1, 14 - walkOffset, 9, 6, [3]);
+    ctx.roundRect(-8, 1, 16, 14, [3]);
     ctx.fill();
     ctx.stroke();
+    // Straps & buttons
+    ctx.fillStyle = '#9a4e0f';
+    ctx.fillRect(-6, 1, 2, 6);
+    ctx.fillRect(4, 1, 2, 6);
+    ctx.fillStyle = '#fde68a';
+    ctx.fillRect(-6, 6, 2, 2);
+    ctx.fillRect(4, 6, 2, 2);
+    // Tool belt with wrench
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(-8, 10, 16, 2);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(-5, 11, 2, 4);
 
-    // --- Red Tail ---
-    ctx.fillStyle = '#dc2626';
+    // --- Arm + gust cannon ---
+    ctx.fillStyle = '#94a3b8';
     ctx.beginPath();
-    ctx.arc(-11, 8, 3, 0, Math.PI * 2);
+    ctx.roundRect(6, 4, 9, 5, [2]);
     ctx.fill();
     ctx.stroke();
-
-    // --- Body (Doraemon Blue) ---
-    ctx.fillStyle = '#0284c7'; // Classic Cyan-Blue
-    ctx.beginPath();
-    ctx.roundRect(-11, 2, 22, 14, [4]);
-    ctx.fill();
-    ctx.stroke();
-
-    // --- Head (Blue) ---
-    ctx.beginPath();
-    ctx.arc(0, -7, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // --- Face (White Oval) ---
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(3, -6, 11, 10, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // --- Eyes (White + Black pupils) ---
-    // Left eye
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(1, -12, 3.5, 4.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Right eye
-    ctx.beginPath();
-    ctx.ellipse(6, -12, 3.5, 4.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Pupils (looking forward/right)
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.arc(2.5, -12, 1.5, 0, Math.PI * 2);
-    ctx.arc(7.5, -12, 1.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // --- Nose (Red) ---
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(5, -7, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    // Nose highlight
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(4, -8.5, 1.5, 1.5);
-
-    // --- Whiskers & Mouth line ---
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 1;
-    // Center vertical groove
-    ctx.beginPath();
-    ctx.moveTo(5, -4);
-    ctx.lineTo(5, 0);
-    // Smiling mouth arc
-    ctx.arc(4, -1, 4.5, 0.1 * Math.PI, 0.8 * Math.PI);
-    // 3 Whiskers on right
-    ctx.moveTo(6, -6);
-    ctx.lineTo(13, -8);
-    ctx.moveTo(7, -4);
-    ctx.lineTo(14, -4);
-    ctx.moveTo(6, -2);
-    ctx.lineTo(13, 0);
-    // 2 Whiskers on left
-    ctx.moveTo(-1, -6);
-    ctx.lineTo(-6, -7);
-    ctx.moveTo(-1, -3);
-    ctx.lineTo(-6, -3);
-    ctx.stroke();
-
-    // --- Red Collar ---
-    ctx.fillStyle = '#dc2626';
-    ctx.fillRect(-10, 1, 20, 3.5);
-    ctx.strokeRect(-10, 1, 20, 3.5);
-
-    // --- Yellow Bell (鈴鐺) ---
-    ctx.fillStyle = '#eab308';
-    ctx.beginPath();
-    ctx.arc(2, 4.5, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0.5, 4, 3, 0.8);
-    ctx.beginPath();
-    ctx.arc(2, 5.5, 1, 0, Math.PI * 2);
-    ctx.fill();
-
-    // --- White Belly & 4D Pocket (四次元口袋) ---
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(1, 8, 7.5, 0, Math.PI * 2);
-    ctx.fill();
-    // Pocket outline
-    ctx.strokeStyle = '#000000';
-    ctx.beginPath();
-    ctx.arc(1, 7.5, 5.5, 0, Math.PI);
-    ctx.lineTo(-4.5, 7.5);
-    ctx.stroke();
-
-    // --- Hands (Round white fists / Air Cannon) ---
-    // Left hand
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(-9, 7 - walkOffset, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Right hand (Air Cannon)
-    ctx.beginPath();
-    ctx.arc(11, 8 + walkOffset, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    // Air cannon muzzle ring
     ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(13, 6 + walkOffset, 2.5, 4);
+    ctx.fillRect(14, 5, 2, 3);
+
+    // --- Ears (one upright, one bent) ---
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(-3, -20, 3, 8, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(2, -12);
+    ctx.quadraticCurveTo(4, -24, 11, -21);
+    ctx.quadraticCurveTo(7, -17, 6, -11);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fbcfe8';
+    ctx.beginPath();
+    ctx.ellipse(-3, -20, 1.4, 5.5, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- Head ---
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(1, -6, 9, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Goggles pushed up on forehead
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(-8, -12, 17, 2);
+    ctx.fillStyle = '#0ea5e9';
+    ctx.strokeStyle = '#1f1308';
+    ctx.beginPath();
+    ctx.arc(0, -11.5, 2.5, 0, Math.PI * 2);
+    ctx.arc(6, -11.5, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eye, nose, whisker-free cheek
+    ctx.fillStyle = '#1f1308';
+    ctx.fillRect(4, -7, 2, 3);
+    ctx.fillStyle = '#f472b6';
+    ctx.fillRect(9, -4, 2, 2);
+    ctx.fillStyle = '#fecdd3';
+    ctx.fillRect(1, -3, 3, 2);
 
     ctx.restore();
   }
@@ -207,7 +142,7 @@ export class GameRenderer {
         ctx.lineWidth = 1;
         ctx.stroke();
       } else {
-        // Doraemon Air Cannon: Concentric sonic shockwave rings
+        // Gust cannon: concentric shockwave rings
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
@@ -229,46 +164,56 @@ export class GameRenderer {
     });
   }
 
-  // Draw Items (Dorayaki, Hopter, Oxygen Tank, Rescue Friends)
+  // Draw Items (Muffin, Jet Pack, Oxygen Tank, Rescue Friends)
   public static drawItem(ctx: CanvasRenderingContext2D, item: Item, time: number) {
     ctx.save();
     const bob = Math.sin(time * 0.006 + item.bobOffset) * 3;
     ctx.translate(item.x, item.y + bob);
 
-    if (item.type === 'dorayaki') {
-      // Dorayaki (どら焼き)
-      // Top pancake
-      ctx.fillStyle = '#b45309'; // Golden brown
-      ctx.beginPath();
-      ctx.ellipse(0, -2, 11, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // Red bean filling
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(-9, -1, 18, 3.5);
-      // Bottom pancake
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath();
-      ctx.ellipse(0, 2, 11, 6.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // Sparkle
-      if (Math.floor(time / 200) % 2 === 0) {
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(4, -6, 2.5, 2.5);
-      }
-    } else if (item.type === 'hopter') {
-      // Take-copter pickup
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(-2, -3, 4, 10);
-      const bladeW = Math.abs(Math.sin(time * 0.015)) * 13 + 4;
-      ctx.fillStyle = '#fde047';
-      ctx.fillRect(-bladeW, -5, bladeW * 2, 3.5);
-      ctx.strokeStyle = '#854d0e';
+    if (item.type === 'muffin') {
+      // Carrot muffin (heals)
+      ctx.fillStyle = '#a16207';
+      ctx.strokeStyle = '#1f1308';
       ctx.lineWidth = 1;
-      ctx.strokeRect(-bladeW, -5, bladeW * 2, 3.5);
-      ctx.fillStyle = '#eab308';
       ctx.beginPath();
-      ctx.arc(0, -3.5, 3, 0, Math.PI * 2);
+      ctx.moveTo(-8, 0);
+      ctx.lineTo(8, 0);
+      ctx.lineTo(6, 9);
+      ctx.lineTo(-6, 9);
+      ctx.closePath();
       ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#d6a15a';
+      ctx.beginPath();
+      ctx.ellipse(0, -1, 9, 6, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.stroke();
+      // Carrot on top
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(-2, -6);
+      ctx.lineTo(2, -6);
+      ctx.lineTo(0, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(-2, -9, 1.5, 3);
+      ctx.fillRect(0.5, -10, 1.5, 4);
+    } else if (item.type === 'jetpack') {
+      // Jet pack pickup
+      ctx.fillStyle = '#64748b';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-7, -9, 14, 15, [3]);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(-4, -6, 8, 3);
+      const flame = 3 + Math.abs(Math.sin(time * 0.02)) * 5;
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(-5, 6, 3, flame);
+      ctx.fillRect(2, 6, 3, flame);
     } else if (item.type === 'oxygen') {
       // Oxygen tank (O2)
       ctx.fillStyle = '#06b6d4';
@@ -300,7 +245,7 @@ export class GameRenderer {
       ctx.fill();
 
       // Friend Avatar Inside
-      this.drawFriendAvatar(ctx, item.name || '大雄', 0, 2);
+      this.drawFriendAvatar(ctx, item.name || '小樹', 0, 2);
 
       // Floating call sign
       ctx.fillStyle = '#fde047';
@@ -308,103 +253,118 @@ export class GameRenderer {
       ctx.textAlign = 'center';
       ctx.fillText(item.name || '夥伴', 0, -18);
     } else if (item.type === '1up') {
-      // Mini Doraemon 1UP
-      ctx.fillStyle = '#0284c7';
+      // Mini Mira head 1UP
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#1f1308';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(0, 0, 9, 0, Math.PI * 2);
+      ctx.ellipse(-3, -9, 2, 5, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(3, -9, 2, 5, 0.15, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#ffffff';
+      ctx.stroke();
       ctx.beginPath();
-      ctx.arc(2, 1, 6, 0, Math.PI * 2);
+      ctx.arc(0, 0, 7, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(4, 0, 2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, -3, 2, 2);
+      ctx.stroke();
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(-5, -5, 10, 2);
+      ctx.fillStyle = '#1f1308';
+      ctx.fillRect(-3, -1, 2, 2);
+      ctx.fillRect(2, -1, 2, 2);
+      ctx.font = 'bold 8px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#22c55e';
+      ctx.fillText('1UP', 0, 16);
     }
 
     ctx.restore();
   }
 
-  // Draw 8-bit Friend Avatars (Nobita, Shizuka, Suneo, Gian)
+  // Draw 8-bit friend avatars (original kids: 小樹, 莉莉, 阿布, 圓圓)
   public static drawFriendAvatar(ctx: CanvasRenderingContext2D, name: string, x: number, y: number) {
     ctx.save();
     ctx.translate(x, y);
+    ctx.strokeStyle = '#1f1308';
+    ctx.lineWidth = 1;
 
-    if (name === '大雄') {
-      // Nobita: Black hair, glasses, yellow shirt
-      ctx.fillStyle = '#fde047'; // Yellow shirt
-      ctx.fillRect(-5, 4, 10, 8);
-      // Skin
-      ctx.fillStyle = '#fed7aa';
+    const face = (skin: string) => {
+      ctx.fillStyle = skin;
       ctx.beginPath();
-      ctx.arc(0, -2, 7, 0, Math.PI * 2);
+      ctx.arc(0, 0, 7, 0, Math.PI * 2);
       ctx.fill();
-      // Black Hair
-      ctx.fillStyle = '#1c1917';
-      ctx.beginPath();
-      ctx.arc(0, -5, 7.5, Math.PI, 0);
-      ctx.fill();
-      // Glasses (round circles)
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(-2.5, -2, 2.8, 0, Math.PI * 2);
-      ctx.arc(2.5, -2, 2.8, 0, Math.PI * 2);
       ctx.stroke();
-    } else if (name === '靜香') {
-      // Shizuka: Pink dress, brown pigtails
-      ctx.fillStyle = '#f472b6'; // Pink dress
-      ctx.fillRect(-5, 4, 10, 8);
-      // Skin
-      ctx.fillStyle = '#fed7aa';
+      ctx.fillStyle = '#1f1308';
+      ctx.fillRect(-3, -1, 1.5, 2);
+      ctx.fillRect(2, -1, 1.5, 2);
+      ctx.fillRect(-1, 3, 3, 1);
+    };
+
+    if (name === '小樹') {
+      face('#f1c27d');
+      // Green cap with brim
+      ctx.fillStyle = '#16a34a';
       ctx.beginPath();
-      ctx.arc(0, -2, 7, 0, Math.PI * 2);
+      ctx.arc(0, -3, 7, Math.PI, 0);
       ctx.fill();
-      // Brown hair & Pigtails
-      ctx.fillStyle = '#78350f';
+      ctx.stroke();
+      ctx.fillRect(0, -4, 10, 2);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-1, -8, 2, 2);
+    } else if (name === '莉莉') {
+      // Twin buns
+      ctx.fillStyle = '#7c2d12';
       ctx.beginPath();
-      ctx.arc(0, -4, 7.5, Math.PI, 0);
+      ctx.arc(-7, -6, 3.5, 0, Math.PI * 2);
+      ctx.arc(7, -6, 3.5, 0, Math.PI * 2);
       ctx.fill();
-      // Left/Right pigtails
-      ctx.fillRect(-8, -2, 2.5, 6);
-      ctx.fillRect(5.5, -2, 2.5, 6);
-    } else if (name === '小夫') {
-      // Suneo: Blue shirt, fox face / sharp hair
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(-5, 4, 10, 8);
-      ctx.fillStyle = '#fed7aa';
+      face('#ffd7b5');
+      ctx.fillStyle = '#7c2d12';
       ctx.beginPath();
-      ctx.arc(-1, -2, 7, 0, Math.PI * 2);
+      ctx.arc(0, -3, 7, Math.PI, 0);
       ctx.fill();
-      // Spiky black hair pointing forward
-      ctx.fillStyle = '#1c1917';
-      ctx.beginPath();
-      ctx.moveTo(-7, -4);
-      ctx.lineTo(8, -7);
-      ctx.lineTo(3, 0);
-      ctx.fill();
-    } else if (name === '胖虎') {
-      // Gian: Orange shirt with dark stripe, stout head
+      ctx.fillStyle = '#ec4899';
+      ctx.fillRect(-9, -9, 4, 2);
+      ctx.fillRect(5, -9, 4, 2);
+    } else if (name === '阿布') {
+      face('#c68642');
+      // Spiky hair + blue headband
+      ctx.fillStyle = '#111827';
+      for (let i = -6; i <= 4; i += 3) {
+        ctx.beginPath();
+        ctx.moveTo(i, -5);
+        ctx.lineTo(i + 1.5, -11);
+        ctx.lineTo(i + 3, -5);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(-7, -5, 14, 2);
+      ctx.fillRect(-9, -4, 3, 4);
+    } else if (name === '圓圓') {
+      face('#ffe0bd');
+      // Orange beanie with pom-pom, freckles
       ctx.fillStyle = '#f97316';
-      ctx.fillRect(-7, 3, 14, 10);
-      ctx.fillStyle = '#431407';
-      ctx.fillRect(-7, 6, 14, 2.5); // stripe
-      ctx.fillStyle = '#fed7aa';
       ctx.beginPath();
-      ctx.arc(0, -3, 8.5, 0, Math.PI * 2);
+      ctx.arc(0, -2, 7.5, Math.PI, 0);
       ctx.fill();
-      // Black crop hair
-      ctx.fillStyle = '#1c1917';
-      ctx.fillRect(-7, -10, 14, 5);
+      ctx.stroke();
+      ctx.fillStyle = '#fff7ed';
+      ctx.fillRect(-7.5, -3, 15, 2);
+      ctx.beginPath();
+      ctx.arc(0, -10, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(-5, 1, 1, 1);
+      ctx.fillRect(-4, 2, 1, 1);
+      ctx.fillRect(4, 1, 1, 1);
+      ctx.fillRect(3, 2, 1, 1);
+    } else {
+      face('#f1c27d');
     }
 
     ctx.restore();
   }
 
-  // Draw Enemies with authentic 1986 FC sprites
   public static drawEnemy(ctx: CanvasRenderingContext2D, enemy: Enemy, time: number) {
     ctx.save();
     ctx.translate(enemy.x, enemy.y);
@@ -535,7 +495,7 @@ export class GameRenderer {
       ctx.fillStyle = '#ef4444';
       ctx.fillRect(-10, -2, 3, 3);
     } else if (enemy.type === 'boss') {
-      // Poseidon Flagship Battle Core (Stage 3 Final Boss)
+      // Abyss Dreadnought core (Stage 3 final boss)
       const flash = enemy.hp < enemy.maxHp * 0.3 && Math.floor(time / 100) % 2 === 0;
 
       // Outer hull armor
@@ -564,7 +524,7 @@ export class GameRenderer {
         ctx.fill();
       }
 
-      // Central glowing core (Eye of Poseidon)
+      // Central glowing core
       const coreHue = Math.floor(time / 80) % 2 === 0 ? '#ef4444' : '#f97316';
       ctx.fillStyle = coreHue;
       ctx.beginPath();
@@ -595,44 +555,42 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  // Draw Dokodemo Door / Goal Gates
+  // Draw goal gates
   public static drawGoal(ctx: CanvasRenderingContext2D, goal: Goal, stage: number, time: number) {
     ctx.save();
     ctx.translate(goal.x, goal.y);
 
     if (stage === 1) {
-      // Dokodemo Door (どこでもドア / Anywhere Door)
-      // Pink Frame
-      ctx.fillStyle = '#ec4899'; // Vibrant Doraemon Pink
-      ctx.fillRect(0, 0, goal.w, goal.h);
-      ctx.strokeStyle = '#ffffff';
+      // Warp Arch: stone arch with a swirling portal
+      ctx.fillStyle = '#78716c';
+      ctx.strokeStyle = '#292524';
       ctx.lineWidth = 2;
-      ctx.strokeRect(0, 0, goal.w, goal.h);
-
-      // Inner panel
-      ctx.fillStyle = '#f472b6';
-      ctx.fillRect(4, 4, goal.w - 8, goal.h - 8);
-
-      // Door panels relief
-      ctx.strokeStyle = '#db2777';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(7, 7, goal.w - 14, (goal.h - 18) / 2);
-      ctx.strokeRect(7, 10 + (goal.h - 18) / 2, goal.w - 14, (goal.h - 18) / 2);
-
-      // Golden doorknob
-      ctx.fillStyle = '#facc15';
       ctx.beginPath();
-      ctx.arc(8, goal.h / 2, 3.5, 0, Math.PI * 2);
+      ctx.moveTo(0, goal.h);
+      ctx.lineTo(0, goal.w / 2);
+      ctx.arc(goal.w / 2, goal.w / 2, goal.w / 2, Math.PI, 0);
+      ctx.lineTo(goal.w, goal.h);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
-
-      // Shining aura
-      if (Math.floor(time / 250) % 2 === 0) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(goal.w - 10, 8, 3, 3);
+      const inset = 5;
+      ctx.fillStyle = '#0e7490';
+      ctx.beginPath();
+      ctx.moveTo(inset, goal.h);
+      ctx.lineTo(inset, goal.w / 2);
+      ctx.arc(goal.w / 2, goal.w / 2, goal.w / 2 - inset, Math.PI, 0);
+      ctx.lineTo(goal.w - inset, goal.h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#67e8f9';
+      ctx.lineWidth = 1.5;
+      for (let r = 4; r < goal.w / 2 - inset; r += 4) {
+        ctx.beginPath();
+        ctx.arc(goal.w / 2, goal.h * 0.55, r, time * 0.004 + r, time * 0.004 + r + Math.PI * 1.2);
+        ctx.stroke();
       }
     } else if (stage === 2) {
-      // Golden Giant God Ruins Gate (巨神像神殿入口)
+      // Golden sky-temple gate
       ctx.fillStyle = '#78350f';
       ctx.fillRect(0, 0, goal.w, goal.h);
       ctx.strokeStyle = '#facc15';
@@ -763,7 +721,7 @@ export class GameRenderer {
     });
   }
 
-  // Draw Classic FC HUD Bar
+  // Draw HUD bar
   public static drawHUD(
     ctx: CanvasRenderingContext2D,
     player: Player,
@@ -793,7 +751,7 @@ export class GameRenderer {
     ctx.fillText(String(score).padStart(6, '0'), 12, 30);
 
     // STAGE TITLE
-    const titles = ['', 'STAGE 1 開拓篇', 'STAGE 2 魔境篇', 'STAGE 3 海底篇'];
+    const titles = ['', 'STAGE 1 草原篇', 'STAGE 2 遺跡篇', 'STAGE 3 深海篇'];
     ctx.fillStyle = '#38bdf8';
     ctx.textAlign = 'center';
     ctx.fillText(titles[stage] || '', 190, 23);

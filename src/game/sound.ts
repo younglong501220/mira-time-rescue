@@ -1,5 +1,5 @@
 /**
- * 8-Bit Web Audio Synthesizer for 1986 Famicom Doraemon Homage
+ * 8-Bit Web Audio synthesizer for Mira's Time Rescue (original music)
  * Simulates Ricoh 2A03 NES sound chip (2 Pulse/Square channels, 1 Triangle channel, 1 Noise channel)
  */
 
@@ -69,7 +69,7 @@ class RetroAudioEngine {
     osc.connect(gain);
     gain.connect(this.sfxGain);
 
-    // Air Cannon (空氣砲): snappy downward square frequency chirp
+    // Gust cannon: snappy downward square frequency chirp
     osc.type = 'square';
     osc.frequency.setValueAtTime(950, now);
     osc.frequency.exponentialRampToValueAtTime(70, now + 0.12);
@@ -243,15 +243,15 @@ class RetroAudioEngine {
 
     this.stopBGM();
     const now = this.ctx.currentTime;
-    // 1986 Stage Clear fanfare: G4 -> C5 -> E5 -> G5 -> E5 -> G5 -> C6!
+    // Original stage-clear jingle
     const melody = [
-      { f: 392.0, d: 0.12 },
+      { f: 349.23, d: 0.12 },
+      { f: 440.0, d: 0.12 },
       { f: 523.25, d: 0.12 },
-      { f: 659.25, d: 0.12 },
-      { f: 783.99, d: 0.2 },
-      { f: 659.25, d: 0.12 },
-      { f: 783.99, d: 0.15 },
-      { f: 1046.5, d: 0.45 },
+      { f: 466.16, d: 0.2 },
+      { f: 587.33, d: 0.12 },
+      { f: 698.46, d: 0.15 },
+      { f: 880.0, d: 0.45 },
     ];
 
     let cursor = now;
@@ -392,17 +392,17 @@ class RetroAudioEngine {
     if (this.bgmMuted || !this.ctx || !this.bgmGain) return;
     const now = this.ctx.currentTime;
 
-    // Melody patterns inspired by 1986 FC Doraemon & Hudson chip anthems
+    // Original melody patterns written for this game
     let leadFreq = 0;
     let bassFreq = 0;
 
     if (stage === 1) {
-      // Stage 1 (開拓篇): Bright bouncy march in C Major / G Major
+      // Stage 1 (草原篇): Bright bouncy march in C Major / G Major
       const leadScale = [
-        523, 0, 659, 0, 784, 0, 1046, 0,
-        880, 0, 784, 0, 659, 587, 523, 0,
-        587, 0, 659, 0, 698, 0, 784, 0,
-        880, 784, 698, 659, 587, 0, 523, 0
+        392, 0, 523, 0, 587, 659, 0, 523,
+        440, 0, 392, 0, 330, 0, 392, 0,
+        440, 0, 523, 0, 659, 0, 587, 523,
+        494, 0, 523, 587, 523, 0, 0, 0
       ];
       const bassScale = [
         261, 261, 330, 261, 392, 392, 330, 261,
@@ -413,12 +413,12 @@ class RetroAudioEngine {
       leadFreq = leadScale[step];
       bassFreq = bassScale[step];
     } else if (stage === 2) {
-      // Stage 2 (魔境篇): Mysterious adventure ruins in A minor
+      // Stage 2 (遺跡篇): Mysterious adventure ruins in A minor
       const leadScale = [
-        440, 0, 523, 0, 659, 0, 523, 0,
-        493, 0, 587, 0, 659, 0, 493, 0,
-        440, 440, 523, 0, 659, 659, 784, 0,
-        659, 0, 587, 523, 493, 0, 440, 0
+        330, 0, 0, 392, 440, 0, 523, 0,
+        494, 0, 440, 0, 392, 0, 330, 0,
+        294, 0, 330, 392, 440, 0, 392, 330,
+        294, 0, 262, 0, 330, 0, 0, 0
       ];
       const bassScale = [
         110, 0, 110, 165, 110, 0, 110, 165,
@@ -429,12 +429,12 @@ class RetroAudioEngine {
       leadFreq = leadScale[step];
       bassFreq = bassScale[step];
     } else if (stage === 3) {
-      // Stage 3 (海底篇): Deep subsea waltz / echo in D minor
+      // Stage 3 (深海篇): Deep subsea waltz / echo in D minor
       const leadScale = [
-        587, 0, 0, 698, 0, 0, 880, 0,
-        784, 0, 0, 698, 0, 0, 659, 0,
-        587, 0, 0, 659, 0, 0, 698, 0,
-        880, 0, 1046, 0, 880, 784, 698, 0
+        440, 0, 0, 523, 0, 0, 587, 0,
+        523, 0, 0, 440, 0, 0, 392, 0,
+        349, 0, 0, 440, 0, 0, 523, 0,
+        494, 0, 440, 0, 392, 0, 440, 0
       ];
       const bassScale = [
         146, 0, 220, 146, 0, 220, 174, 0,
@@ -445,12 +445,12 @@ class RetroAudioEngine {
       leadFreq = leadScale[step];
       bassFreq = bassScale[step];
     } else if (stage === 4) {
-      // Boss Battle (Poseidon Warship): Fast driving battle pulse
+      // Boss Battle (Abyss Dreadnought): Fast driving battle pulse
       const leadScale = [
-        587, 587, 880, 880, 830, 830, 784, 784,
-        698, 698, 587, 587, 698, 784, 880, 0,
-        880, 880, 1174, 1174, 1046, 1046, 880, 880,
-        784, 698, 659, 587, 659, 698, 784, 0
+        659, 0, 659, 784, 0, 659, 587, 0,
+        523, 523, 587, 0, 659, 0, 494, 0,
+        659, 0, 659, 880, 0, 784, 659, 0,
+        587, 523, 494, 440, 494, 523, 587, 0
       ];
       const bassScale = [
         146, 146, 146, 146, 138, 138, 138, 138,

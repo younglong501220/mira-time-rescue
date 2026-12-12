@@ -75,10 +75,10 @@ export class GameEngine {
   public goal: Goal | null = null;
 
   public friends: FriendRescueInfo[] = [
-    { name: '大雄', character: '野比大雄', dialog: '哆啦A夢！救救我啊！我差點以為再也回不去了！', color: '#fde047', rescued: false },
-    { name: '靜香', character: '源靜香', dialog: '哆啦A夢，太好了！我就知道你一定會來拯救大家的！', color: '#f472b6', rescued: false },
-    { name: '小夫', character: '骨川小夫', dialog: '我就知道我的好朋友哆啦A夢最靠得住了！', color: '#38bdf8', rescued: false },
-    { name: '胖虎', character: '剛田武', dialog: '幹得好！哆啦A夢！接下來換我大顯身手了！', color: '#f97316', rescued: false },
+    { name: '小樹', character: '小樹', dialog: '米拉！妳終於來了！我還以為要在這裡過夜了！', color: '#fde047', rescued: false },
+    { name: '莉莉', character: '莉莉', dialog: '太好了米拉！我就知道妳一定會想辦法找到我們！', color: '#f472b6', rescued: false },
+    { name: '阿布', character: '阿布', dialog: '哇，那個噴射背包也太帥了吧！下次借我試試！', color: '#38bdf8', rescued: false },
+    { name: '圓圓', character: '圓圓', dialog: '米拉最棒了！回去我請大家吃胡蘿蔔鬆餅！', color: '#f97316', rescued: false },
   ];
 
   private animFrameId: number | null = null;
@@ -93,7 +93,7 @@ export class GameEngine {
     this.callbacks = callbacks;
 
     // Load saved highscore
-    const saved = localStorage.getItem('doraemon1986_high_score');
+    const saved = localStorage.getItem('mira_rescue_high_score');
     if (saved) {
       this.highScore = parseInt(saved, 10) || 0;
     }
@@ -153,7 +153,7 @@ export class GameEngine {
     }
   }
 
-  // --- STAGE 1: 開拓篇 (Top-Down 8-directional exploration & Air Cannon) ---
+  // --- STAGE 1: 草原篇 (Top-Down 8-directional exploration & Gust Cannon) ---
   private setupStage1() {
     this.player.x = 60;
     this.player.y = 240;
@@ -163,11 +163,11 @@ export class GameEngine {
 
     // Destructible blocks & hidden treats
     const rockLocations = [
-      { x: 140, y: 120, item: 'dorayaki' as const },
-      { x: 220, y: 280, item: 'hopter' as const },
-      { x: 300, y: 150, item: 'dorayaki' as const },
+      { x: 140, y: 120, item: 'muffin' as const },
+      { x: 220, y: 280, item: 'jetpack' as const },
+      { x: 300, y: 150, item: 'muffin' as const },
       { x: 180, y: 360, item: '1up' as const },
-      { x: 360, y: 320, item: 'dorayaki' as const },
+      { x: 360, y: 320, item: 'muffin' as const },
       { x: 260, y: 80, item: undefined },
       { x: 380, y: 180, item: undefined },
     ];
@@ -200,13 +200,13 @@ export class GameEngine {
       });
     }
 
-    // Dokodemo Door (Pink Door)
+    // Warp Arch goal
     this.goal = {
       x: 456,
       y: 200,
       w: 36,
       h: 56,
-      label: '任意門',
+      label: '傳送拱門',
       unlocked: true,
     };
 
@@ -215,13 +215,13 @@ export class GameEngine {
       id: this.itemIdCounter++,
       x: 200,
       y: 200,
-      type: 'dorayaki',
+      type: 'muffin',
       radius: 12,
       bobOffset: 0,
     });
   }
 
-  // --- STAGE 2: 魔境篇 (Side-scrolling 2D Platformer) ---
+  // --- STAGE 2: 遺跡篇 (Side-scrolling 2D Platformer) ---
   private setupStage2() {
     this.player.x = 40;
     this.player.y = 300;
@@ -248,7 +248,7 @@ export class GameEngine {
       w: 24,
       h: 24,
       destructible: true,
-      containsItem: 'dorayaki',
+      containsItem: 'muffin',
       type: 'ruins',
     });
 
@@ -257,7 +257,7 @@ export class GameEngine {
       id: this.itemIdCounter++,
       x: 380,
       y: 155,
-      type: 'dorayaki',
+      type: 'muffin',
       radius: 12,
       bobOffset: 1,
     });
@@ -319,12 +319,12 @@ export class GameEngine {
       y: 295,
       w: 42,
       h: 65,
-      label: '巨神像神殿',
+      label: '天空神殿',
       unlocked: true,
     };
   }
 
-  // --- STAGE 3: 海底篇 (Deep Sea Rescue & Poseidon Boss) ---
+  // --- STAGE 3: 深海篇 (Deep Sea Rescue & Dreadnought Boss) ---
   private setupStage3() {
     this.player.x = 50;
     this.player.y = 220;
@@ -342,14 +342,14 @@ export class GameEngine {
     this.items.push({ id: this.itemIdCounter++, x: 230, y: 90, type: 'oxygen', radius: 12, bobOffset: 2.2 });
 
     // Dorayaki treats
-    this.items.push({ id: this.itemIdCounter++, x: 320, y: 200, type: 'dorayaki', radius: 12, bobOffset: 0.8 });
+    this.items.push({ id: this.itemIdCounter++, x: 320, y: 200, type: 'muffin', radius: 12, bobOffset: 0.8 });
 
     // 4 Rescue Friends hidden across the deep ocean!
     const friendPositions = [
-      { x: 120, y: 350, name: '大雄' },
-      { x: 240, y: 110, name: '靜香' },
-      { x: 340, y: 340, name: '小夫' },
-      { x: 280, y: 210, name: '胖虎' },
+      { x: 120, y: 350, name: '小樹' },
+      { x: 240, y: 110, name: '莉莉' },
+      { x: 340, y: 340, name: '阿布' },
+      { x: 280, y: 210, name: '圓圓' },
     ];
 
     friendPositions.forEach((fp) => {
@@ -391,7 +391,7 @@ export class GameEngine {
       vy: 0.8,
     });
 
-    // Poseidon Dreadnought Core (Final Boss)
+    // Abyss Dreadnought Core (Final Boss)
     this.enemies.push({
       id: 999,
       x: 430,
@@ -512,7 +512,7 @@ export class GameEngine {
       this.player.invincibleTimer--;
     }
 
-    // Hopter timer
+    // Jet pack timer
     if (this.player.hasHopter) {
       this.player.hopterTimer--;
       if (this.player.hopterTimer <= 0) {
@@ -529,7 +529,7 @@ export class GameEngine {
     }
 
     // ==========================================
-    // STAGE 1: 開拓篇 UPDATE
+    // STAGE 1: 草原篇 UPDATE
     // ==========================================
     if (this.stage === 1) {
       let speed = this.player.hasHopter ? 4.2 : 3.2;
@@ -551,7 +551,7 @@ export class GameEngine {
         this.player.walkFrame++;
       }
 
-      // Check block collision (if not flying with Hopter)
+      // Check block collision (if not flying with the jet pack)
       let nextX = this.player.x + this.player.vx;
       let nextY = this.player.y + this.player.vy;
 
@@ -573,7 +573,7 @@ export class GameEngine {
       this.player.x = Math.max(18, Math.min(this.canvas.width - 18, this.player.x));
       this.player.y = Math.max(52, Math.min(this.canvas.height - 24, this.player.y));
 
-      // Reached Dokodemo Door
+      // Reached the Warp Arch
       if (this.goal && this.goal.unlocked) {
         if (this.rectOverlap(
           this.player.x - 12, this.player.y - 12, 24, 24,
@@ -588,7 +588,7 @@ export class GameEngine {
     }
 
     // ==========================================
-    // STAGE 2: 魔境篇 UPDATE
+    // STAGE 2: 遺跡篇 UPDATE
     // ==========================================
     if (this.stage === 2) {
       const moveSpd = 3.2;
@@ -656,7 +656,7 @@ export class GameEngine {
     }
 
     // ==========================================
-    // STAGE 3: 海底篇 UPDATE
+    // STAGE 3: 深海篇 UPDATE
     // ==========================================
     if (this.stage === 3) {
       const swimSpd = 2.6;
@@ -739,7 +739,7 @@ export class GameEngine {
         continue;
       }
 
-      // Doraemon Bullets destroy blocks
+      // Player bullets destroy blocks
       if (!b.isEnemy) {
         for (let k = this.blocks.length - 1; k >= 0; k--) {
           const blk = this.blocks[k];
@@ -798,7 +798,7 @@ export class GameEngine {
         e.x += e.vx;
         if (e.x < 190 || e.x > this.canvas.width - 30) e.vx *= -1;
       } else if (e.type === 'boss') {
-        // Poseidon Flagship Boss AI
+        // Abyss Dreadnought Boss AI
         e.y += e.vy;
         if (e.y < 120 || e.y > 330) e.vy *= -1;
 
@@ -806,7 +806,7 @@ export class GameEngine {
         e.shootTimer = (e.shootTimer || 0) + 1;
         if (e.shootTimer % 110 === 0) {
           retroAudio.playShoot();
-          // Aim at Doraemon
+          // Aim at player
           const angle = Math.atan2(this.player.y - e.y, this.player.x - e.x);
           this.bullets.push({
             x: e.x - 32,
@@ -857,8 +857,8 @@ export class GameEngine {
 
             // Boss defeated drops 2 Dorayaki feasts
             if (e.type === 'boss') {
-              this.items.push({ id: this.itemIdCounter++, x: e.x - 20, y: e.y, type: 'dorayaki', radius: 12, bobOffset: 0 });
-              this.items.push({ id: this.itemIdCounter++, x: e.x + 20, y: e.y, type: 'dorayaki', radius: 12, bobOffset: 1 });
+              this.items.push({ id: this.itemIdCounter++, x: e.x - 20, y: e.y, type: 'muffin', radius: 12, bobOffset: 0 });
+              this.items.push({ id: this.itemIdCounter++, x: e.x + 20, y: e.y, type: 'muffin', radius: 12, bobOffset: 1 });
             }
 
             this.enemies.splice(eIdx, 1);
@@ -867,7 +867,7 @@ export class GameEngine {
         }
       }
 
-      // Enemy touching Doraemon
+      // Enemy touching player
       const contactDist = Math.hypot(this.player.x - e.x, this.player.y - e.y);
       if (contactDist < e.radius + 12 && this.player.invincibleTimer === 0) {
         this.playerHit(e.type === 'boss' ? 2 : 1);
@@ -875,18 +875,18 @@ export class GameEngine {
     }
 
     // ==========================================
-    // ITEMS PICKUP (Dorayaki, Hopter, Oxygen, Friends)
+    // ITEMS PICKUP (Muffin, Jet Pack, Oxygen, Friends)
     // ==========================================
     for (let iIdx = this.items.length - 1; iIdx >= 0; iIdx--) {
       const it = this.items[iIdx];
       const dist = Math.hypot(this.player.x - it.x, this.player.y - it.y);
 
       if (dist < it.radius + 14) {
-        if (it.type === 'dorayaki') {
+        if (it.type === 'muffin') {
           retroAudio.playItem();
           this.player.hp = Math.min(this.player.maxHp, this.player.hp + 1);
           this.addScore(500);
-        } else if (it.type === 'hopter') {
+        } else if (it.type === 'jetpack') {
           retroAudio.playPowerup();
           this.player.hasHopter = true;
           this.player.hopterTimer = 600; // 10 seconds of flight!
@@ -972,7 +972,7 @@ export class GameEngine {
     this.score += amount;
     if (this.score > this.highScore) {
       this.highScore = this.score;
-      localStorage.setItem('doraemon1986_high_score', String(this.highScore));
+      localStorage.setItem('mira_rescue_high_score', String(this.highScore));
     }
     this.callbacks.onScoreUpdate(this.score);
   }
@@ -1110,7 +1110,7 @@ export class GameEngine {
     GameRenderer.drawBullets(this.ctx, this.bullets, time);
 
     // DRAW DORAEMON
-    GameRenderer.drawDoraemon(this.ctx, this.player, time);
+    GameRenderer.drawHero(this.ctx, this.player, time);
 
     // DRAW HUD
     GameRenderer.drawHUD(this.ctx, this.player, this.score, this.stage, w, this.friends);
@@ -1129,11 +1129,11 @@ export class GameEngine {
   }
 
   private renderTitleScreen(w: number, h: number, time: number) {
-    // Classic 1986 Deep Blue FC Background
+    // Deep blue title background
     this.ctx.fillStyle = '#0f172a';
     this.ctx.fillRect(0, 0, w, h);
 
-    // Red Top / Bottom FC Cartridge Bands
+    // Red top / bottom bands
     this.ctx.fillStyle = '#991b1b';
     this.ctx.fillRect(0, 0, w, 18);
     this.ctx.fillRect(0, h - 18, w, 18);
@@ -1142,20 +1142,20 @@ export class GameEngine {
     this.ctx.fillStyle = '#ef4444';
     this.ctx.font = "bold 32px 'Press Start 2P', monospace, sans-serif";
     this.ctx.textAlign = 'center';
-    this.ctx.fillText('★ 哆啦A夢 ★', w / 2, 115);
+    this.ctx.fillText('★ 米拉的時空救援 ★', w / 2, 115);
 
     // Japanese subtitle
     this.ctx.fillStyle = '#ffffff';
     this.ctx.font = "14px 'DotGothic16', monospace, sans-serif";
-    this.ctx.fillText('HUDSON SOFT 1986 FC 百萬經典神作重現', w / 2, 155);
+    this.ctx.fillText('原創 8-BIT 三關卡時空冒險', w / 2, 155);
 
     // 3 Chapter banners
     this.ctx.fillStyle = '#fde047';
     this.ctx.font = "12px 'Press Start 2P', monospace, sans-serif";
-    this.ctx.fillText('1:開拓篇  2:魔境篇  3:海底篇', w / 2, 195);
+    this.ctx.fillText('1:草原篇  2:遺跡篇  3:深海篇', w / 2, 195);
 
-    // Doraemon Centered
-    GameRenderer.drawDoraemon(this.ctx, {
+    // Mira centered
+    GameRenderer.drawHero(this.ctx, {
       ...this.player,
       x: w / 2,
       y: 260,
@@ -1182,7 +1182,7 @@ export class GameEngine {
     // Copyright
     this.ctx.fillStyle = '#94a3b8';
     this.ctx.font = "10px monospace";
-    this.ctx.fillText('FUJIKO-PRO / HUDSON SOFT 1986 HOMAGE', w / 2, 420);
+    this.ctx.fillText('ORIGINAL WEB GAME 2026', w / 2, 420);
   }
 
   private renderStageTransition(w: number, h: number) {
@@ -1191,9 +1191,9 @@ export class GameEngine {
 
     const titles = [
       '',
-      'STAGE 1 : 開拓篇\n尋找任意門 (AIR CANNON)',
-      'STAGE 2 : 魔境篇\n巨神像神殿 (PLATFORM JUMP)',
-      'STAGE 3 : 海底篇\n深海拯救夥伴與打倒 BOSS'
+      'STAGE 1 : 草原篇\n尋找傳送拱門 (GUST CANNON)',
+      'STAGE 2 : 遺跡篇\n天空神殿 (PLATFORM JUMP)',
+      'STAGE 3 : 深海篇\n深海拯救夥伴與打倒 BOSS'
     ];
 
     this.ctx.fillStyle = '#facc15';
@@ -1215,7 +1215,7 @@ export class GameEngine {
     const dx = (w - dw) / 2;
     const dy = 50;
 
-    // Classic FC Dialog Box (Black bg, white border)
+    // Dialog box (black bg, white border)
     this.ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
     this.ctx.fillRect(dx, dy, dw, dh);
     this.ctx.strokeStyle = '#ffffff';
@@ -1247,7 +1247,7 @@ export class GameEngine {
 
     this.ctx.fillStyle = '#ffffff';
     this.ctx.font = "14px 'DotGothic16', monospace, sans-serif";
-    this.ctx.fillText('哆啦A夢的體力耗盡了！', w / 2, 235);
+    this.ctx.fillText('米拉的體力耗盡了！', w / 2, 235);
     this.ctx.fillText(`最終得分: ${this.score}`, w / 2, 265);
 
     this.ctx.fillStyle = '#38bdf8';
@@ -1281,18 +1281,18 @@ export class GameEngine {
       this.ctx.fill();
     }
 
-    // Draw Doraemon and all 4 Friends standing together in line!
+    // Draw Mira and all 4 friends standing together in line!
     const characters = [
-      { name: '大雄', x: w / 2 - 110, y: 240 },
-      { name: '靜香', x: w / 2 - 55, y: 240 },
-      { name: '哆啦A夢', x: w / 2, y: 240 },
-      { name: '小夫', x: w / 2 + 55, y: 240 },
-      { name: '胖虎', x: w / 2 + 110, y: 240 },
+      { name: '小樹', x: w / 2 - 110, y: 240 },
+      { name: '莉莉', x: w / 2 - 55, y: 240 },
+      { name: '米拉', x: w / 2, y: 240 },
+      { name: '阿布', x: w / 2 + 55, y: 240 },
+      { name: '圓圓', x: w / 2 + 110, y: 240 },
     ];
 
     characters.forEach((c) => {
-      if (c.name === '哆啦A夢') {
-        GameRenderer.drawDoraemon(this.ctx, {
+      if (c.name === '米拉') {
+        GameRenderer.drawHero(this.ctx, {
           ...this.player,
           x: c.x,
           y: c.y,
