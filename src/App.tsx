@@ -256,7 +256,7 @@ export default function App() {
             ref={canvasRef}
             width={512}
             height={448}
-            className="w-full h-auto max-h-[70vh] aspect-[512/448] block cursor-pointer select-none"
+            className="w-full h-auto max-h-[70vh] max-w-[calc(70vh*512/448)] mx-auto aspect-[512/448] block cursor-pointer select-none"
             style={{ imageRendering: 'pixelated' }}
             onClick={() => {
               retroAudio.init();

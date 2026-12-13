@@ -28,7 +28,7 @@ export const TouchController: React.FC<TouchControllerProps> = ({
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto px-4 py-3 select-none touch-none bg-stone-900/90 border-t-2 border-stone-800 rounded-b-xl shadow-2xl">
+    <div data-lf="controls" className="w-full max-w-xl mx-auto px-4 py-3 select-none touch-none bg-stone-900/90 border-t-2 border-stone-800 rounded-b-xl shadow-2xl">
       <div className="flex items-center justify-between gap-4">
         {/* D-PAD (Directional Pad) */}
         <div className="relative w-36 h-36 flex items-center justify-center">

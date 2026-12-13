@@ -76,7 +76,7 @@ export const ConsoleBezel: React.FC<ConsoleBezelProps> = ({
         </div>
 
         {/* TV / Monitor Bezel Frame */}
-        <div className="relative bg-stone-950 p-2 sm:p-4 rounded-xl border-4 border-stone-800 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div data-lf="frame" className="relative bg-stone-950 p-2 sm:p-4 rounded-xl border-4 border-stone-800 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] overflow-hidden">
           {/* Main Game Screen */}
           <div className="relative flex items-center justify-center overflow-hidden rounded bg-black">
             {children}
