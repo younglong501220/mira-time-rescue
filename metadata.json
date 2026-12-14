@@ -1,6 +1,0 @@
-{
-  "name": "兔子技師米拉：時空救援",
-  "description": "原創 8-bit 三合一冒險：兔子技師米拉穿越草原篇（俯視射擊）、遺跡篇（橫向平台跳躍）與深海篇（水下搜救迷宮），救回失散的朋友。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
